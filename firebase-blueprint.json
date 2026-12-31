@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, AI learning memory, preferences, and real streak metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "explanationMode": { "type": "string", "enum": ["ELI7", "BEGINNER", "STANDARD", "ADVANCED", "EXAM_PREP"] },
+        "subjects": { "type": "array" },
+        "learningGoals": { "type": "string" },
+        "dailyGoalMinutes": { "type": "integer" },
+        "darkTheme": { "type": "boolean" },
+        "remindersEnabled": { "type": "boolean" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "studyDates": { "type": "array" },
+        "totalSessions": { "type": "integer" },
+        "totalStudyMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "classLevel", "explanationMode", "dailyGoalMinutes", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Student smart note with summary, formulas, and flashcards cached offline via Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "content": { "type": "string" },
+        "summary": { "type": "string" },
+        "formulas": { "type": "string" },
+        "flashcardsJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "content", "createdAt", "updatedAt"]
+    },
+    "TutorChat": {
+      "title": "TutorChat",
+      "description": "Saved Dino AI Tutor multi-turn conversation history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "explanationMode": { "type": "string" },
+        "messagesJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "explanationMode", "messagesJson", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Stored CBSE pattern practice test attempt and score breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "subject": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topic", "subject", "score", "totalQuestions", "percentage", "createdAt"]
+    },
+    "StudyPlanTask": {
+      "title": "StudyPlanTask",
+      "description": "Personal study planner chapter task and revision schedule item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "targetDate": { "type": "string" },
+        "goal": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapter", "targetDate", "completed", "createdAt", "updatedAt"]
+    },
+    "WhiteboardNote": {
+      "title": "WhiteboardNote",
+      "description": "Saved interactive whiteboard canvas snapshot and AI explanation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "strokesJson": { "type": "string" },
+        "aiExplanation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "strokesJson", "createdAt", "updatedAt"]
+    },
+    "UploadedDocument": {
+      "title": "UploadedDocument",
+      "description": "Private student PDF/study document metadata and extracted text.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "subject": { "type": "string" },
+        "localPath": { "type": "string" },
+        "extractedText": { "type": "string" },
+        "summary": { "type": "string" },
+        "docKind": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "subject", "docKind", "createdAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Private collaborative study room for peers with invite code and membership list.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "description": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "name", "subject", "classLevel", "inviteCode", "memberUids", "createdAt", "updatedAt"]
+    },
+    "RoomInvite": {
+      "title": "RoomInvite",
+      "description": "Exact-code invite lookup mapping a 6-character code to a study room ID.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "roomName": { "type": "string" },
+        "subject": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "ownerId", "roomName", "subject", "createdAt"]
+    },
+    "RoomSharedItem": {
+      "title": "RoomSharedItem",
+      "description": "Shared note, whiteboard session, or message inside a study room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "itemType": { "type": "string", "enum": ["NOTE", "WHITEBOARD", "MESSAGE"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "ownerId", "authorName", "memberUids", "itemType", "title", "body", "createdAt"]
+    },
+    "GroupQuiz": {
+      "title": "GroupQuiz",
+      "description": "AI-generated collaborative group practice test inside a study room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "questionsJson": { "type": "string" },
+        "questionCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "ownerId", "authorName", "memberUids", "title", "subject", "questionsJson", "questionCount", "status", "createdAt"]
+    },
+    "GroupQuizSubmission": {
+      "title": "GroupQuizSubmission",
+      "description": "Peer submission score for a collaborative group practice test.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "memberUids", "score", "totalQuestions", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "UserProfile" }, "description": "Private student profile and learning memory." },
+    "/users/{userId}/notes/{noteId}": { "schema": { "$ref": "StudyNote" }, "description": "Private smart notes and flashcards." },
+    "/users/{userId}/chats/{chatId}": { "schema": { "$ref": "TutorChat" }, "description": "Private AI tutor chat history." },
+    "/users/{userId}/quizAttempts/{attemptId}": { "schema": { "$ref": "QuizAttempt" }, "description": "Private practice test attempts." },
+    "/users/{userId}/studyPlans/{planId}": { "schema": { "$ref": "StudyPlanTask" }, "description": "Private study planner tasks." },
+    "/users/{userId}/whiteboards/{boardId}": { "schema": { "$ref": "WhiteboardNote" }, "description": "Private saved whiteboard snapshots." },
+    "/users/{userId}/documents/{docId}": { "schema": { "$ref": "UploadedDocument" }, "description": "Private PDF study library records." },
+    "/studyRooms/{roomId}": { "schema": { "$ref": "StudyRoom" }, "description": "Collaborative study rooms." },
+    "/roomInvites/{inviteCode}": { "schema": { "$ref": "RoomInvite" }, "description": "Direct lookup from invite code to roomId." },
+    "/studyRooms/{roomId}/sharedItems/{itemId}": { "schema": { "$ref": "RoomSharedItem" }, "description": "Shared notes, whiteboards, and chat in room." },
+    "/studyRooms/{roomId}/groupQuizzes/{quizId}": { "schema": { "$ref": "GroupQuiz" }, "description": "AI-generated group practice tests." },
+    "/studyRooms/{roomId}/groupQuizzes/{quizId}/submissions/{subUserId}": { "schema": { "$ref": "GroupQuizSubmission" }, "description": "Group quiz leaderboard submissions." }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dino AI",
+  "description": "Your personal AI learning companion for CBSE practice tests, voice tutoring, interactive whiteboard, study PDFs, smart notes, collaborative study rooms, and offline learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

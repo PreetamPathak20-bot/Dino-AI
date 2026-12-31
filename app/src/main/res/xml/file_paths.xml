@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="study_pdfs"
+        path="study_pdfs/" />
+    <files-path
+        name="whiteboards"
+        path="whiteboards/" />
+    <cache-path
+        name="shared_exports"
+        path="exports/" />
+</paths>
